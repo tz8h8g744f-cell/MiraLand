@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MiraLand · Обновление</title>
+<style>body{display:grid;place-items:center;min-height:94vh;background:#f6f7df;font:17px/1.45 system-ui;color:#264738;text-align:center}main{max-width:380px;padding:24px}img{border-radius:24px}a{display:inline-block;background:#156755;padding:12px 24px;color:white;font-weight:700;border-radius:22px;text-decoration:none}</style>
+</head><body><main>
+<img width="104" height="104" src="apple-touch-icon.png" alt="">
+<h1>MiraLand</h1>
+<p id="info">Проверяем обновление. Оставьте страницу открытой.</p>
+<a href="./" hidden id="open" style="display:none">Открыть игру</a>
+</main><script>
+(async()=>{
+ const info=document.getElementById('info');
+ try{
+  const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  await reg.update().catch(()=>{});
+  const end=Date.now()+65000;
+  while(Date.now()<end){
+    if(reg.active?.state==='activated'&&!reg.installing&&!reg.waiting){
+      const keys=await caches.keys(),family='miraland@'+new URL('.',location.href).pathname+'#v03-';
+      if(keys.some(k=>k.startsWith(family))){location.replace('./');return}
+    }
+    await new Promise(ok=>setTimeout(ok,350))
+  }
+  info.textContent='Новая версия ещё не установилась. Проверьте публикацию GitHub Pages и обновите эту страницу.'
+ }catch{info.textContent='Не удалось проверить кеш. Подключитесь к интернету и попробуйте снова.'}
+ const a=document.getElementById('open');a.hidden=false;a.style.display=''
+})();
+</script></body></html>

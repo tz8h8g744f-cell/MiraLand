@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "MiraLand · Деревянный гараж",
+  "name": "MiraLand · Игры для малышей",
   "short_name": "MiraLand",
   "lang": "ru",
-  "description": "Шесть машинок и три цветных гаража. Игра для малышей.",
+  "description": "Машинки, цифры, зверята, пазлы, фигуры и живая энциклопедия.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
