@@ -1,5 +1,5 @@
 const ROOT=self.registration.scope,FAMILY='miraland@'+new URL(ROOT).pathname+'#';
-const CACHE=FAMILY+'v03-14468c78a4cdbb',key=name=>new URL(name,ROOT).href;
+const CACHE=FAMILY+'v04-efa4c717be6c51',key=name=>new URL(name,ROOT).href;
 const base=['index.html','games.json','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','licenses.html'];
 const groups=["nature-0.json","nature-1.json","nature-2.json","nature-3.json","nature-4.json","nature-5.json","nature-6.json"];
 async function download(name,cache){

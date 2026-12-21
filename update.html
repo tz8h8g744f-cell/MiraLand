@@ -17,7 +17,7 @@
   const end=Date.now()+65000;
   while(Date.now()<end){
     if(reg.active?.state==='activated'&&!reg.installing&&!reg.waiting){
-      const keys=await caches.keys(),family='miraland@'+new URL('.',location.href).pathname+'#v03-';
+      const keys=await caches.keys(),family='miraland@'+new URL('.',location.href).pathname+'#v04-';
       if(keys.some(k=>k.startsWith(family))){location.replace('./');return}
     }
     await new Promise(ok=>setTimeout(ok,350))
